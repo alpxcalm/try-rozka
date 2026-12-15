@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+  /* Served as /try (no trailing slash)? Add it, so every relative path (css/, js/, fonts/) resolves inside /try/. */
+  (function () { var p = location.pathname; if (location.protocol.indexOf('http') === 0 && !/\/$/.test(p) && !/\.html?$/.test(p)) location.replace(p + '/' + location.search + location.hash); })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
+<title>Try Rozka Repeat</title>
+<meta name="description" content="Get more of your guests coming back. Make a loyalty card for your café in 30 seconds, play as your guest, then see who came back. No app, no paper card.">
+<meta name="theme-color" content="#0B4EA2">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Try Rozka Repeat">
+<meta property="og:description" content="More of your guests, coming back. A loyalty card on their phone: no app, no paper. Try it with your café’s name.">
+<meta property="og:type" content="website">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B4EA2'/%3E%3Crect x='14' y='40' width='36' height='8' fill='%23FFC02E'/%3E%3Ctext x='32' y='36' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23fff'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/AnekLatin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="field" aria-hidden="true">
+  <span class="light l1"></span><span class="light l2"></span><span class="light l3"></span>
+  <canvas id="dots"></canvas>
+</div>
+
+<aside class="desk" aria-hidden="true">
+  <p class="wm wm-lg"><span class="wm-a">Rozka</span><span class="wm-b">Repeat</span></p>
+  <p class="desk-h">More guests,<br>coming back.</p>
+  <p class="desk-p">See how a card on their phone brings your guests back. Make one with your café’s name in 30 seconds.</p>
+  <p class="label">Best on your phone · try.rozka.work/loyalty</p>
+</aside>
+
+<div class="app" id="app">
+  <header class="top" id="top">
+    <div class="top-row">
+      <a class="navback" id="back" href="#welcome" aria-label="Back" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="wm" href="#welcome" aria-label="Rozka Repeat, start"><span class="wm-a">Rozka</span><span class="wm-b">Repeat</span></a>
+      <button class="iconbtn" id="sound" type="button" aria-pressed="false" aria-label="Sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="s-on" d="M15.5 9a4.2 4.2 0 010 6M18 6.5a7.8 7.8 0 010 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="s-off" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <nav class="steps" id="steps" aria-label="Demo steps" hidden>
+      <ol>
+        <li><a href="#make" data-step="1"><i></i><span class="sr">Step 1: Make it yours</span></a></li>
+        <li><a href="#scan" data-step="2"><i></i><span class="sr">Step 2: Be your guest</span></a></li>
+        <li><a href="#owner" data-step="3"><i></i><span class="sr">Step 3: Your side</span></a></li>
+        <li><a href="#next" data-step="4"><i></i><span class="sr">Step 4: Coming next</span></a></li>
+        <li><a href="#start" data-step="5"><i></i><span class="sr">Step 5: Start</span></a></li>
+      </ol>
+      <div class="subrow"><p class="folio" aria-hidden="true"><span id="folioNum">01 / 05</span><span id="folioName">Make it yours</span></p><button class="reset" id="reset" type="button">Start over</button></div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <noscript><p class="noscript">This demo needs JavaScript. Message us on WhatsApp: +91 85959 84485.</p></noscript>
+  </main>
+
+  <div class="dock" id="dock">
+    <div class="dock-step" id="dockStep"></div>
+    <div class="dock-contact" role="group" aria-label="Talk to us">
+      <span class="label dock-l">Talk to us</span>
+      <a class="dc dc-wa" id="waLink" href="https://wa.me/918595984485" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>WhatsApp</a>
+      <a class="dc dc-mail" id="mailLink" href="mailto:connect@lakshaykumar.com">Email</a>
+    </div>
+  </div>
+
+  <p class="sr" id="live" aria-live="polite"></p>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="js/app.js"></script>
+</body>
+</html>
